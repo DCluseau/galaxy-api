@@ -8,6 +8,8 @@ import lombok.ToString;
 
 import fr.fms.galaxyapi.entities.User;
 
+import java.util.ArrayList;
+
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString
 public class Project {
@@ -21,9 +23,13 @@ public class Project {
     @ManyToOne
     private User user;
 
-    public Project(String name, String galaxyPicture, User user){
+    @OneToMany
+    private ArrayList<Icon> icons;
+
+    public Project(String name, String galaxyPicture, User user, ArrayList<Icon> icons) {
         this.name = name;
         this.galaxyPicture = galaxyPicture;
         this.user = user;
+        this.icons = icons;
     }
 }

@@ -22,4 +22,14 @@ public class Icon {
 
     @ManyToOne
     private Project project;
+
+    @ManyToOne
+    private Type type;
+
+    public Icon(String name, String picture, Project project, Type type) {
+        this.name = name;
+        this.picture = picture;
+        this.project = project;
+        this.type = type;
+    }
 }
