@@ -33,12 +33,7 @@ public class CelestialObject {
     @ManyToOne
     private Type type;
 
-    @ManyToMany
-    @JoinTable(
-            name = "factions_celestial_object",
-            joinColumns = @JoinColumn(name = "celestial_object_id"),
-            inverseJoinColumns = @JoinColumn(name = "faction_id")
-    )
+    @ManyToMany(mappedBy = "celestialObjects")
     private ArrayList<Faction> factions;
 
     @OneToMany
