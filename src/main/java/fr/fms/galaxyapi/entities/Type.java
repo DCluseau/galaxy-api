@@ -22,8 +22,12 @@ public class Type {
     @OneToMany
     private ArrayList<Icon> icons;
 
-    public Type(String name, ArrayList<Icon> icons) {
+    @OneToMany
+    private ArrayList<CelestialObject> celestialObjects;
+
+    public Type(String name, ArrayList<Icon> icons, ArrayList<CelestialObject> celestialObjects) {
         this.name = name;
         this.icons = icons;
+        this.celestialObjects = celestialObjects;
     }
 }
