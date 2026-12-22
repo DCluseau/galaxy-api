@@ -21,5 +21,11 @@ public class IntraSystemObject extends CelestialObject {
     @ManyToOne
     private System system;
 
+    public IntraSystemObject(int orbitalNumber, String explorationLevel, boolean stableOrbit, System system) {
+        this.orbitalNumber = orbitalNumber;
+        this.explorationLevel = explorationLevel;
+        this.stableOrbit = stableOrbit;
+        this.system = system;
+    }
 
 }
