@@ -12,7 +12,7 @@ import java.util.ArrayList;
 
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString
-public class CelestialObject {
+public abstract class CelestialObject {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
