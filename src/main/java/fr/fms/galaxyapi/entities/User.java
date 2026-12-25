@@ -39,4 +39,8 @@ public class User {
         this.contrastTheme = contrastTheme;
         this.projects = new ArrayList<Project>(projects);
     }
+
+    public boolean getContrastTheme(){
+        return this.contrastTheme;
+    }
 }
