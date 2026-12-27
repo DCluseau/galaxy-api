@@ -1,7 +1,7 @@
 package fr.fms.galaxyapi.service;
 
-import fr.fms.galaxyapi.entities.User;
-import fr.fms.galaxyapi.repository.UserRepository;
+import fr.fms.galaxyapi.entities.MyUser;
+import fr.fms.galaxyapi.repository.MyUserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -10,25 +10,28 @@ import java.util.Optional;
 
 @Service
 @Transactional(readOnly=true)
-public class UserService {
-    private final UserRepository userRepository;
+public class MyUserService {
+    private final MyUserRepository myUserRepository;
 
-    public UserService(UserRepository userRepository){
-        this.userRepository = userRepository;
+    public MyUserService(MyUserRepository myUserRepository){
+        this.myUserRepository = myUserRepository;
     }
 
-    public Optional<User> findById(Long id){
-        return userRepository.findById(id);
+    public List<MyUser> findAll(){
+        return myUserRepository.findAll();
+    }
+    public Optional<MyUser> findById(Long id){
+        return myUserRepository.findById(id);
     }
 
     @Transactional
-    public User create(User user){
-        return userRepository.save(user);
+    public MyUser create(MyUser myUser){
+        return myUserRepository.save(myUser);
     }
 
     @Transactional
-    public Optional<User> update(Long id, User updatedUser){
-        return userRepository.findById(id)
+    public Optional<MyUser> update(Long id, MyUser updatedUser){
+        return myUserRepository.findById(id)
                 .map(currentUser -> {
                     currentUser.setUsername(updatedUser.getUsername());
                     currentUser.setEmailAddress(updatedUser.getEmailAddress());
@@ -37,14 +40,14 @@ public class UserService {
                     currentUser.setLanguage(updatedUser.getLanguage());
                     currentUser.setProjects(updatedUser.getProjects());
 
-                    return userRepository.save(currentUser);
+                    return myUserRepository.save(currentUser);
                 });
     }
 
     @Transactional
     public boolean deleteById(Long id){
-        if(userRepository.existsById(id)){
-            userRepository.deleteById(id);
+        if(myUserRepository.existsById(id)){
+            myUserRepository.deleteById(id);
             return true;
         }
         return false;
