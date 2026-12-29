@@ -16,11 +16,10 @@ public abstract class IntraSystemObject extends CelestialObject {
     @ManyToOne
     private System system;
 
-    public IntraSystemObject(int orbitalNumber, String explorationLevel, boolean stableOrbit, System system) {
+    public IntraSystemObject(int orbitalNumber, String explorationLevel, boolean stableOrbit) {
         this.orbitalNumber = orbitalNumber;
         this.explorationLevel = explorationLevel;
         this.stableOrbit = stableOrbit;
-        this.system = system;
     }
 
 }
