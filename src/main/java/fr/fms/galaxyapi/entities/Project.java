@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString
@@ -21,13 +22,11 @@ public class Project {
     @ManyToOne
     private MyUser myUser;
 
-    @OneToMany
-    private ArrayList<Icon> icons;
+    @OneToMany(mappedBy = "project")
+    private List<Icon> icons;
 
-    public Project(String name, String galaxyPicture, MyUser myUser, ArrayList<Icon> icons) {
+    public Project(String name, String galaxyPicture) {
         this.name = name;
         this.galaxyPicture = galaxyPicture;
-        this.myUser = myUser;
-        this.icons = icons;
     }
 }

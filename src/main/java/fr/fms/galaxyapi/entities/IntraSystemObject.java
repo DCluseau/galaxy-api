@@ -3,8 +3,6 @@ package fr.fms.galaxyapi.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.ArrayList;
-
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString
 public abstract class IntraSystemObject extends CelestialObject {
