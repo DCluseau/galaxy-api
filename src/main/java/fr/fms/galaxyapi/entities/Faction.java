@@ -6,9 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
-import fr.fms.galaxyapi.entities.Project;
-
-import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString
@@ -26,11 +24,10 @@ public class Faction {
             joinColumns = @JoinColumn(name = "faction_id"),
             inverseJoinColumns = @JoinColumn(name = "celestial_object_id")
     )
-    private ArrayList<CelestialObject> celestialObjects;
+    private List<CelestialObject> celestialObjects;
 
-    public Faction(String name, String description, ArrayList<CelestialObject> celestialObjects) {
+    public Faction(String name, String description) {
         this.name = name;
         this.description = description;
-        this.celestialObjects = celestialObjects;
     }
 }
