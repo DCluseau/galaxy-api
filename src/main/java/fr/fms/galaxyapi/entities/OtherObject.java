@@ -4,10 +4,10 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@NoArgsConstructor @AllArgsConstructor @Data @ToString
+@Data @ToString
 public class OtherObject extends IntraSystemObject {
 
-    public OtherObject(int orbitalNumber, String explorationLevel, boolean stableOrbit){
-        super(orbitalNumber, explorationLevel, stableOrbit);
-    }
+//    public OtherObject(int orbitalNumber, String explorationLevel, boolean stableOrbit){
+//        super(orbitalNumber, explorationLevel, stableOrbit);
+//    }
 }

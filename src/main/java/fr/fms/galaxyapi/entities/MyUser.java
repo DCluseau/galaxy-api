@@ -1,9 +1,11 @@
 package fr.fms.galaxyapi.entities;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.ColumnDefault;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +13,9 @@ import java.util.List;
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString @Builder
 public class MyUser implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
 
@@ -21,6 +26,7 @@ public class MyUser implements Serializable {
     @ColumnDefault("false")
     private boolean contrastTheme;
 
+    @JsonManagedReference
     @OneToMany(mappedBy = "myUser")
     private List<Project> projects;
 

@@ -24,6 +24,10 @@ public class MyUserService {
         return myUserRepository.findById(id);
     }
 
+    public Optional<MyUser> findByEmailAddress(String email){
+        return myUserRepository.findByEmailAddress(email);
+    }
+
     @Transactional
     public MyUser create(MyUser myUser){
         return myUserRepository.save(myUser);
