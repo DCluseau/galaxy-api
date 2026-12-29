@@ -3,10 +3,11 @@ package fr.fms.galaxyapi.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.ArrayList;
-
-@EqualsAndHashCode(callSuper = true)
 @Entity
-@Data @ToString
+@NoArgsConstructor @AllArgsConstructor @Data @ToString
 public class OtherObject extends IntraSystemObject {
+
+    public OtherObject(int orbitalNumber, String explorationLevel, boolean stableOrbit){
+        super(orbitalNumber, explorationLevel, stableOrbit);
+    }
 }
