@@ -6,10 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
-import fr.fms.galaxyapi.entities.Project;
-
-import java.util.ArrayList;
-
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString
 public class Icon {
