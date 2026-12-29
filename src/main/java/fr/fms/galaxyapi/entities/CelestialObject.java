@@ -6,9 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
-import fr.fms.galaxyapi.entities.Project;
-
-import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString
@@ -33,13 +31,16 @@ public abstract class CelestialObject {
     @ManyToOne
     private Type type;
 
+    @ManyToOne
+    private CelestialObject parent;
+
     @ManyToMany(mappedBy = "celestialObjects")
-    private ArrayList<Faction> factions;
+    private List<Faction> factions;
 
-    @OneToMany
-    private ArrayList<CelestialObject> childrenObjects;
+    @OneToMany(mappedBy = "parent")
+    private List<CelestialObject> childrenObjects;
 
-    public CelestialObject(String name, String alias, String description, boolean explored, String discoveryDate, String dimensions, String gravitation, String particularities, String picture, Project project, Type type, ArrayList<Faction> factions, ArrayList<CelestialObject> childrenObjects) {
+    public CelestialObject(String name, String alias, String description, boolean explored, String discoveryDate, String dimensions, String gravitation, String particularities, String picture) {
         this.name = name;
         this.alias = alias;
         this.description = description;
@@ -49,9 +50,5 @@ public abstract class CelestialObject {
         this.gravitation = gravitation;
         this.particularities = particularities;
         this.picture = picture;
-        this.project = project;
-        this.type = type;
-        this.factions = factions;
-        this.childrenObjects = childrenObjects;
     }
 }
