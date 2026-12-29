@@ -21,5 +21,4 @@ public abstract class IntraSystemObject extends CelestialObject {
         this.explorationLevel = explorationLevel;
         this.stableOrbit = stableOrbit;
     }
-
 }
