@@ -10,7 +10,7 @@ import java.util.Optional;
 
 @Service
 @Transactional(readOnly=true)
-public class CelestialObjectService {
+public abstract class CelestialObjectService {
     private final CelestialObjectRepository celestialObjectRepository;
 
     public CelestialObjectService(CelestialObjectRepository celestialObjectRepository) {
