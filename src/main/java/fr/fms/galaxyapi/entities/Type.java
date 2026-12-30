@@ -6,9 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
-import fr.fms.galaxyapi.entities.Icon;
-
-import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString
@@ -20,14 +18,12 @@ public class Type {
     private String name;
 
     @OneToMany
-    private ArrayList<Icon> icons;
+    private List<Icon> icons;
 
     @OneToMany
-    private ArrayList<CelestialObject> celestialObjects;
+    private List<CelestialObject> celestialObjects;
 
-    public Type(String name, ArrayList<Icon> icons, ArrayList<CelestialObject> celestialObjects) {
+    public Type(String name) {
         this.name = name;
-        this.icons = icons;
-        this.celestialObjects = celestialObjects;
     }
 }

@@ -1,25 +1,30 @@
 package fr.fms.galaxyapi.entities;
 
+import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
+import lombok.*;
+import org.hibernate.annotations.ColumnDefault;
 
-import fr.fms.galaxyapi.entities.Project;
-
-import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 @Entity
-@NoArgsConstructor @AllArgsConstructor @Data @ToString
+@Inheritance(strategy = InheritanceType.JOINED)
+@NoArgsConstructor @AllArgsConstructor
+@Getter @Setter
+@ToString(exclude = "factions")
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public abstract class CelestialObject {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @EqualsAndHashCode.Include
     private Long id;
 
     private String name;
     private String alias;
     private String description;
+    @ColumnDefault("false")
     private boolean explored;
     private String discoveryDate;
     private String dimensions;
@@ -33,13 +38,32 @@ public abstract class CelestialObject {
     @ManyToOne
     private Type type;
 
+    @ManyToOne(optional = true)
+    private CelestialObject parent;
+
     @ManyToMany(mappedBy = "celestialObjects")
-    private ArrayList<Faction> factions;
+    @Nullable
+    private Set<Faction> factions = new HashSet<>();
 
-    @OneToMany
-    private ArrayList<CelestialObject> childrenObjects;
+    @OneToMany(mappedBy = "parent")
+    @Nullable
+    private List<CelestialObject> childrenObjects;
 
-    public CelestialObject(String name, String alias, String description, boolean explored, String discoveryDate, String dimensions, String gravitation, String particularities, String picture, Project project, Type type, ArrayList<Faction> factions, ArrayList<CelestialObject> childrenObjects) {
+    public CelestialObject(String name,
+                           String alias,
+                           String description,
+                           boolean explored,
+                           String discoveryDate,
+                           String dimensions,
+                           String gravitation,
+                           String particularities,
+                           String picture,
+                           Project project,
+                           Type type,
+                           CelestialObject parent,
+                           Set<Faction> factions,
+                           List<CelestialObject> childrenObjects
+                           ) {
         this.name = name;
         this.alias = alias;
         this.description = description;
@@ -51,6 +75,7 @@ public abstract class CelestialObject {
         this.picture = picture;
         this.project = project;
         this.type = type;
+        this.parent = parent;
         this.factions = factions;
         this.childrenObjects = childrenObjects;
     }

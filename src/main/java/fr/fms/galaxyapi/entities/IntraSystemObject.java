@@ -1,12 +1,7 @@
 package fr.fms.galaxyapi.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
-
-import java.util.ArrayList;
+import lombok.*;
 
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString
@@ -21,11 +16,9 @@ public abstract class IntraSystemObject extends CelestialObject {
     @ManyToOne
     private System system;
 
-    public IntraSystemObject(int orbitalNumber, String explorationLevel, boolean stableOrbit, System system) {
+    public IntraSystemObject(int orbitalNumber, String explorationLevel, boolean stableOrbit) {
         this.orbitalNumber = orbitalNumber;
         this.explorationLevel = explorationLevel;
         this.stableOrbit = stableOrbit;
-        this.system = system;
     }
-
 }

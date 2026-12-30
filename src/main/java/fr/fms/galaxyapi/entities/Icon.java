@@ -6,10 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
-import fr.fms.galaxyapi.entities.Project;
-
-import java.util.ArrayList;
-
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Data @ToString
 public class Icon {
@@ -26,10 +22,8 @@ public class Icon {
     @ManyToOne
     private Type type;
 
-    public Icon(String name, String picture, Project project, Type type) {
+    public Icon(String name, String picture) {
         this.name = name;
         this.picture = picture;
-        this.project = project;
-        this.type = type;
     }
 }
