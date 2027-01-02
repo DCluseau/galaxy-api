@@ -1,6 +1,8 @@
 package fr.fms.galaxyapi.service;
 
+import fr.fms.galaxyapi.entities.CelestialObject;
 import fr.fms.galaxyapi.entities.Faction;
+import fr.fms.galaxyapi.repository.CelestialObjectRepository;
 import fr.fms.galaxyapi.repository.FactionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,9 +14,12 @@ import java.util.Optional;
 @Transactional(readOnly=true)
 public class FactionService {
     private final FactionRepository factionRepository;
+    private final CelestialObjectRepository celestialObjectRepository;
 
-    public FactionService(FactionRepository factionRepository){
+    public FactionService(FactionRepository factionRepository,
+                          CelestialObjectRepository celestialObjectRepository){
         this.factionRepository = factionRepository;
+        this.celestialObjectRepository = celestialObjectRepository;
     }
 
     public List<Faction> findAll(){
@@ -39,6 +44,17 @@ public class FactionService {
 
                     return factionRepository.save(currentFaction);
                 });
+    }
+
+    @Transactional
+    public void addCelestialObject(Long idFaction, Long idCelestialObject){
+        Faction faction =  factionRepository.findById(idFaction)
+                .orElseThrow(() -> new RuntimeException("Faction not found"));
+        CelestialObject celestialObject = celestialObjectRepository.findById(idCelestialObject)
+                .orElseThrow(() -> new RuntimeException("Celestial object not found"));
+        faction.getCelestialObjects().add(celestialObject);
+        celestialObject.getFactions().add(faction);
+        factionRepository.save(faction);
     }
 
     @Transactional

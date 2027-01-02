@@ -27,7 +27,7 @@ public class Faction {
         joinColumns = @JoinColumn(name = "faction_id"),
         inverseJoinColumns = @JoinColumn(name = "celestial_object_id")
     )
-    @Nullable
+//    @Nullable
     private Set<CelestialObject> celestialObjects = new HashSet<>();
 
     public Faction(String name, String description, @org.jspecify.annotations.Nullable Set<CelestialObject> celestialObjects) {

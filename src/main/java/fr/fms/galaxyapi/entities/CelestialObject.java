@@ -42,11 +42,11 @@ public abstract class CelestialObject {
     private CelestialObject parent;
 
     @ManyToMany(mappedBy = "celestialObjects")
-    @Nullable
+//    @Nullable
     private Set<Faction> factions = new HashSet<>();
 
     @OneToMany(mappedBy = "parent")
-    @Nullable
+//    @Nullable
     private List<CelestialObject> childrenObjects;
 
     public CelestialObject(String name,

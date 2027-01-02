@@ -8,7 +8,9 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Component
 public class DataInitializer implements CommandLineRunner{
@@ -51,6 +53,9 @@ public class DataInitializer implements CommandLineRunner{
     public void run(String ... args) throws Exception{
         // WARNING //
 //        Only use for tests purposes
+        // Empty lists and sets
+        Set<Faction> factions = new HashSet<>();
+        List<CelestialObject> childrenObjects = new ArrayList<>();
         MyUser user1 = new MyUser("Admin", "toto@toto.com", "root", "Français", false);
         user1 = myUserService.create(user1);
 
@@ -75,13 +80,31 @@ public class DataInitializer implements CommandLineRunner{
                 project1,
                 type1,
                 null,
-                null,
-                null,
+                factions,
+                childrenObjects,
                 20.0,
                 50.0,
                 "sector"
         );
         systemService.create(system1);
-
+        StarObject starObject = new StarObject(
+                0, "0%", true, "Jaune",
+                "10000",
+                3,
+                "troisième zone",
+                "Soleil",
+                "sol",
+                true,
+                "2000",
+                "",
+                "",
+                "",
+                "url",
+                project1,
+                type1,
+                null,
+                factions,
+                childrenObjects
+        );
     }
 }
